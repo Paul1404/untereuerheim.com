@@ -15,7 +15,7 @@ This is the canonical instruction file for this repository. Claude Code loads it
 
 This is the static editorial website for Untereuerheim.
 
-It uses Astro, Tailwind CSS, Bun, static HTML output, a small Bun server, Docker, and Vertex RKE2 with Fleet. It has no CMS or database.
+It uses Astro, Tailwind CSS, Bun, static HTML output, a small Bun server, Docker for testing, and GitHub Pages. It has no CMS or database.
 
 ## Project rules
 
@@ -94,12 +94,12 @@ credentials, production records and personal data from public issues and commits
 
 ## Production security gates
 
-Verified main-branch images are published to GHCR after CI and the image scan;
-Vertex Fleet promotes the published image digest. Keep an always-running push
+GitHub Pages publishes only the tested dist from the main-branch image.
+Keep the custom domain in repository Pages settings. Keep an always-running push
 workflow and do not cancel its main-branch runs. PR branch cleanup never
 justifies bypassing CI. Public repositories also enforce CodeQL results on main.
 CI builds the production image once and runs its scan and functional checks in
-the same job, alongside separate source checks. It publishes that image only
+the same job, alongside separate source checks. It publishes the static site only
 after both jobs pass. The scheduled
 container security workflow independently rebuilds and scans. Retain the full
 scan report. Fixable HIGH/CRITICAL findings block delivery;

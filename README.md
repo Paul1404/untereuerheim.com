@@ -54,7 +54,7 @@ imageAlt: "Alt-Text für das Bild."
 
 ## Deployment
 
-[vertex-images](https://github.com/Paul1404/vertex-images) baut und prüft das Containerimage. Fleet übernimmt den Digest und betreibt die Website auf Vertex RKE2. CloudFront liefert die Domain aus; der Ursprung ist durch einen Verifizierungsheader geschützt. Der Healthcheck liegt unter `/health.json`.
+GitHub Actions veröffentlicht nach den Prüfungen auf `main` das getestete Verzeichnis `dist` auf GitHub Pages. Die eigene Domain ist in den Pages-Einstellungen hinterlegt. Unter `/health.json` liegt die statische Statusdatei.
 
 ## Quellen
 
